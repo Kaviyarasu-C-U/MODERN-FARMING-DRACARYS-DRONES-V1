@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Dracarys | Precision Agriculture</title>
+    <style>
+        /* --- GLOBAL VARIABLES & RESET --- */
+        :root {
+            --primary: #00d4ff; /* Cyan */
+            --secondary: #1a1a1a; /* Dark background base */
+            --text: #ffffff; /* White text */
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at center right, #2a2a2a 0%, #1a1a1a 100%);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .btn-order {
+            padding: 0.5rem 1.5rem;
+            background: var(--primary);
+            color: #000;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            padding: 100px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* --- HERO / SLIDE LAYOUT --- */
+        .hero {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .hero-text {
+            width: 50%;
+            padding-right: 2rem;
+            z-index: 2;
+        }
+
+        h1 { 
+            font-size: 4.5rem; 
+            line-height: 1.1; 
+            margin-bottom: 1.5rem; 
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        p { 
+            line-height: 1.6; 
+            color: #cccccc; 
+            margin-bottom: 3rem; 
+            max-width: 600px;
+        }
+
+        /* --- IMAGE CONTAINER --- */
+        .hero-image-container {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .drone-showcase-img {
+            width: 100%;
+            max-width: 600px;
+            display: block;
+            filter: drop-shadow(0px 20px 40px rgba(0,0,0,0.5));
+            will-change: filter;
+            transition: filter 0.1s linear; 
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 150px;
+            }
+            .hero-text, .hero-image-container { width: 100%; }
+            .hero-text { padding-right: 0; }
+            h1 { font-size: 3rem; }
+            p { margin: 0 auto 2rem auto; }
+            .drone-showcase-img { max-width: 400px; margin-bottom: 2rem; }
+        }
+
+        /* --- PRICING TABLE --- */
+        .pricing-wrapper {
+            overflow-x: auto;
+            margin-top: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--glass);
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            vertical-align: top;
+        }
+
+        th {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        td strong { color: #fff; display: block; margin-bottom: 0.5rem; }
+        .price-list { list-style: none; margin: 0; padding: 0; }
+        .price-list li { margin-bottom: 0.4rem; color: #ccc; font-size: 0.95rem; }
+        .price-highlight { color: var(--primary); font-weight: bold; }
+        
+        .annual-cost {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* --- SPARE PARTS STYLES --- */
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .part-item {
+            background: #222;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 10px;
+        }
+        
+        .part-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            background: #333;
+            margin-bottom: 10px;
+            display: block; 
+        }
+
+        .price { color: var(--primary); font-weight: bold; font-size: 1.2rem; }
+        
+        .add-cart {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid var(--text);
+            color: var(--text);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-cart:hover { background: var(--primary); color: #000; }
+
+        /* FORM */
+        .form-container {
+            background: var(--glass);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            background: #111;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 5px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            border: none;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(26, 26, 26, 0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">DRACARYS</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#scan-summary">Scan</a>
+            <a href="#spray-summary">Spray</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#enquiry">Enquiry</a>
+            <a href="#parts" class="btn-order">Order Now</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h1>MODERN FARMING<br>DRACARYS DRONES</h1>
+            <p>Autonomous drone solutions for precision agriculture.
+Detect crop stress early, reduce pesticide waste, and improve productivity through targeted aerial action.</p>
+        </div>
+        <div class="hero-image-container">
+            <img src="both drone.png" class="drone-showcase-img" alt="Dracarys Main Drone">
+        </div>
+    </section>
+
+    <section id="scan-summary" class="hero">
+        <div class="hero-text">
+            <h1>Aerial<br>Surveyor</h1>
+            <p><strong>The Scan Drone:</strong> Engineered to survey the 2-acre field with high-resolution multispectral sensors. It detects leaf pigmentation to identify crop stress while autonomously navigating around obstacles like trees and poles, creating a precise digital map for treatment.</p>
+        </div>
+        <div class="hero-image-container">
+            <img src="scan.png" class="drone-showcase-img" alt="Scan Drone">
+        </div>
+    </section>
+
+    <section id="spray-summary" class="hero">
+        <div class="hero-text">
+            <h1>Precision<br>Applicator</h1>
+            <p><strong>The Spray Drone:</strong> A heavy-lift specialist that acts on data. Receiving coordinates from the surveyor, it autonomously targets only the specific plants requiring treatment. This targeted approach minimizes chemical runoff and maximizes resource efficiency.</p>
+        </div>
+        <div class="hero-image-container">
+            <img src="agri .png" class="drone-showcase-img" alt="Spray Drone">
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2>Service Subscription</h2>
+        <p>Per-Acre Scan + Spray Service .</p>
+        <div class="pricing-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Crop Set</th>
+                        <th>Crops</th>
+                        <th>Precision Service Plan<br><small>(WITHOUT pesticide)</small></th>
+                        <th>Precision Plus Plan<br><small>(WITH pesticide)</small></th>
+                        <th>Annual Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Set A</strong><br>(Low canopy)</td>
+                        <td>Wheat, Pulses, Millets</td>
+                        <td>
+                            <ul class="price-list">
+                                <li>Spray: <span class="price-highlight">₹400</span></li>
+                                <li>Scan: <span class="price-highlight">₹150</span></li>
+                                <li>Bundle: <span class="price-highlight">₹550</span></li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul class="price-list">
+                                <li>Spray: <span class="price-highlight">₹800</span></li>
+                                <li>Scan: <span class="price-highlight">₹150</span></li>
+                                <li>Bundle: <span class="price-highlight">₹950</span></li>
+                            </ul>
+                        </td>
+                        <td class="annual-cost">₹6K - 8K</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Set B</strong><br>(Medium canopy)</td>
+                        <td>Paddy, Maize, Soybean, Groundnut</td>
+                        <td>
+                            <ul class="price-list">
+                                <li>Spray: <span class="price-highlight">₹500</span></li>
+                                <li>Scan: <span class="price-highlight">₹200</span></li>
+                                <li>Bundle: <span class="price-highlight">₹700</span></li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul class="price-list">
+                                <li>Spray: <span class="price-highlight">₹900</span></li>
+                                <li>Scan: <span class="price-highlight">₹200</span></li>
+                                <li>Bundle: <span class="price-highlight">₹1,100</span></li>
+                            </ul>
+                        </td>
+                        <td class="annual-cost">₹8K - 12K</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Set C</strong><br>(Dense canopy)</td>
+                        <td>Cotton, Vegetables, Chilli, Tomato</td>
+                        <td>
+                            <ul class="price-list">
+                                <li>Spray: <span class="price-highlight">₹600</span></li>
+                                <li>Scan: <span class="price-highlight">₹250</span></li>
+                                <li>Bundle: <span class="price-highlight">₹900</span></li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul class="price-list">
+                                <li>Spray: <span class="price-highlight">₹1,000</span></li>
+                                <li>Scan: <span class="price-highlight">₹250</span></li>
+                                <li>Bundle: <span class="price-highlight">₹1,300</span></li>
+                            </ul>
+                        </td>
+                        <td class="annual-cost">₹10K - 15K</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="parts">
+        <h2>ACCESSORIES</h2>
+        <div class="parts-grid">
+            
+            <div class="part-item">
+                <img src="hobbywing X8.png" alt="Motor">
+                <h3>HOBBYWING X8</h3>
+                <div class="price">₹12,000</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="part-item">
+                <img src="3090 propeller.png" alt="Propeller">
+                <h3>HOBBYWING X8 PROPELLERS</h3>
+                <div class="price">₹2,500</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+
+            <div class="part-item">
+                <img src="pixhawk.png" alt="FC">
+                <h3>PIXHAWK CUBE ORANGE</h3>
+                <div class="price">₹38,000</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="enquiry">
+        <h2>Project Enquiry</h2>
+        <div class="form-container">
+            <form>
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Email Address">
+                <select>
+                    <option>Purchase Drone</option>
+                    <option>Technical Support</option>
+                    <option>Service Booking</option>
+                </select>
+                <textarea rows="4" placeholder="Message"></textarea>
+                <button type="submit">Send Enquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; Team Dracarys.</p>
+    </footer>
+
+    <script>
+        // --- DRONE SHADOW ANIMATION ---
+        const drones = document.querySelectorAll('.drone-showcase-img');
+        
+        if (drones.length > 0) {
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                const yOffset = 20 + (scrollY * 0.1); 
+                const blur = 40 + (scrollY * 0.15);
+                
+                drones.forEach(drone => {
+                    drone.style.filter = `drop-shadow(0px ${yOffset}px ${blur}px rgba(0,0,0,0.5))`;
+                });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Dracarys | Precision Agriculture</title>
+    <style>
+        /* --- GLOBAL VARIABLES & RESET --- */
+        :root {
+            --primary: #00d4ff; /* Cyan - keeping for accents/buttons */
+            --secondary: #1a1a1a; /* Dark background base */
+            --text: #ffffff; /* White text for the new style */
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            /* New background gradient */
+            background: radial-gradient(circle at center, #2a2a2a 0%, #1a1a1a 100%);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text); /* White logo */
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .btn-order {
+            padding: 0.5rem 1.5rem;
+            background: var(--primary);
+            color: #000;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            padding: 100px 10%;
+            min-height: 100vh; /* Full screen height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            /* Remove border for cleaner look, or keep it if preferred */
+            /* border-bottom: 1px solid var(--glass); */
+        }
+
+        /* --- HERO SECTION LAYOUT (Redesigned) --- */
+        .hero {
+            text-align: center; /* Center all content */
+            align-items: center;
+        }
+
+        h1 { 
+            font-size: 5rem; /* Larger font size */
+            line-height: 1.1; 
+            margin-bottom: 1.5rem; 
+            text-transform: uppercase;
+            font-weight: 800; /* Bolder */
+        }
+
+        h2 { font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; }
+
+        p { 
+            line-height: 1.6; 
+            color: var(--text); /* White text */
+            margin-bottom: 3rem; 
+            max-width: 700px;
+            margin-left: auto; /* Center paragraph */
+            margin-right: auto;
+        }
+
+        /* --- DRONE IMAGE (Redesigned) --- */
+        #hero-drone {
+            width: 100%;
+            max-width: 300px; /* Smaller, centered image */
+            margin: 0 auto; /* Center image */
+            display: block;
+            /* Optional: Add a subtle drop shadow if the image is transparent */
+            /* filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.5)); */
+        }
+        
+        /* --- THEORY & OTHER SECTIONS (Keeping existing structure) --- */
+        .theory-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .theory-card {
+            background: var(--glass);
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .theory-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        /* --- PRICING TABLE STYLES --- */
+        .pricing-wrapper {
+            overflow-x: auto;
+            margin-top: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--glass);
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        th {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-list {
+            list-style: none;
+        }
+
+        .price-list li {
+            margin-bottom: 0.25rem;
+            color: #ccc;
+        }
+
+        .price-highlight {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* SPARE PARTS */
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .part-item {
+            background: #222;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 10px;
+        }
+        
+        .part-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            background: #333;
+            margin-bottom: 10px;
+        }
+
+        .price { color: var(--primary); font-weight: bold; font-size: 1.2rem; }
+        
+        .add-cart {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid var(--text);
+            color: var(--text);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-cart:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* FORM */
+        .form-container {
+            background: var(--glass);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto; /* Center form */
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            background: #111;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 5px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            border: none;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(26, 26, 26, 0.95);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero { padding-top: 150px; }
+            h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">DRACARYS</div>
+        <div class="nav-links">
+            <a href="http://127.0.0.1:5500/index.html#home">Home</a>
+            <a href="http://127.0.0.1:5500/index.html#theory">ion</a>
+            <a href="http://127.0.0.1:5500/index.html#pricing">Pricing</a>
+            <a href="http://127.0.0.1:5500/index.html#parts">Spares</a>
+            <a href="http://127.0.0.1:5500/index.html#enquiry">Enquiry</a>
+            <a href="http://127.0.0.1:5500/index.html#parts" class="btn-order">Order Now</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        
+        <h1>Modern Farming<br>Takes Flight.</h1>
+        <p>Revitalizing agriculture to combat labor shortages and deteriorating soil quality. We deploy precision drone technology to bring pesticide use under control and restore our village's farming potential.</p>
+        
+        <img src="./Team Dracarys _ Precision Agriculture_files/drone .png" id="hero-drone" alt="Dracarys Drone" style="transform: rotate(0deg);">
+
+    </section>
+
+    <section id="theory">
+        <h2>Precision Strategy</h2>
+        <p>Our solution tackles the "Precision Agriculture" challenge by integrating autonomous scanning and spraying technologies.</p>
+        
+        <div class="theory-container">
+            <div class="theory-card">
+                <h3>Objective: Scan &amp; Identify</h3>
+                <p>Our "Scan Drone" surveys a 2-acre area to identify crops under stress (leaf pigmentation). It intelligently avoids obstacles like trees, poles, and wires while geotagging plants on a digital map.</p>
+            </div>
+            <div class="theory-card">
+                <h3>Solution: Targeted Spraying</h3>
+                <p>Using data from the scan, our "Spray Drone" autonomously targets only the specific plants needing treatment. Both drones communicate via a single command station to minimize pesticide usage.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2>Pricing Strategy</h2>
+        <p>Transparent pricing for precision agriculture services (excluding pesticide costs).</p>
+
+        <div class="pricing-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Set Classification</th>
+                        <th>Example Crops</th>
+                        <th>Precision Service Plan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <strong>Set A</strong>
+                            Low canopy / Lower spray intensity
+                        </td>
+                        <td>wheat, pulses, millets, mustard</td>
+                        <td>
+                            <ul class="price-list">
+                                <li>Spray-only: <span class="price-highlight">₹400 — ₹550</span></li>
+                                <li>Scan-only: <span class="price-highlight">₹150 — ₹250</span></li>
+                                <li>Bundle: <span class="price-highlight">₹550 — ₹750</span></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Set B</strong>
+                            Medium canopy / Medium intensity
+                        </td>
+                        <td>paddy, maize, soybean, groundnut</td>
+                        <td>
+                            <ul class="price-list">
+                                <li>Spray-only: <span class="price-highlight">₹500 — ₹700</span></li>
+                                <li>Scan-only: <span class="price-highlight">₹200 — ₹300</span></li>
+                                <li>Bundle: <span class="price-highlight">₹700 — ₹950</span></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Set C</strong>
+                            Dense canopy / High intensity / High value
+                        </td>
+                        <td>cotton, vegetables (chilli/tomato/brinjal/okra)</td>
+                        <td>
+                            <ul class="price-list">
+                                <li>Spray-only: <span class="price-highlight">₹600 — ₹800</span></li>
+                                <li>Scan-only: <span class="price-highlight">₹250 — ₹400</span></li>
+                                <li>Bundle: <span class="price-highlight">₹900 — ₹1,200</span></li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="parts">
+        <h2>Spare Parts Store</h2>
+        <div class="parts-grid">
+            <div class="part-item">
+                <img src="http://127.0.0.1:5500/index.html" alt="Motor"> 
+                <h3>BLDC Motor 900KV</h3>
+                <div class="price">$45.00</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+            <div class="part-item">
+                <img src="http://127.0.0.1:5500/index.html" alt="Propeller">
+                <h3>Carbon Fiber Prop 15"</h3>
+                <div class="price">$22.00</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+            <div class="part-item">
+                <img src="http://127.0.0.1:5500/index.html" alt="FC">
+                <h3>Flight Controller V2</h3>
+                <div class="price">$120.00</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="enquiry">
+        <h2>Project Enquiry</h2>
+        <div class="form-container">
+            <form>
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Email Address">
+                <select>
+                    <option>Purchase Drone</option>
+                    <option>Technical Support</option>
+                    <option>Service Booking</option>
+                </select>
+                <textarea rows="4" placeholder="Message"></textarea>
+                <button type="submit">Send Enquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Team Dracarys. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const drone = document.getElementById('hero-drone');
+        
+        if (drone) {
+            window.addEventListener('scroll', () => {
+                // Get scroll position
+                const scrollY = window.scrollY;
+
+                // Rotation Calculation
+                // Divide scrollY by 5 to slow down the spin speed
+                const rotation = scrollY / 5;
+
+                // Apply rotation ONLY. No X or Y translation.
+                drone.style.transform = `rotate(${rotation}deg)`;
+            });
+        }
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
